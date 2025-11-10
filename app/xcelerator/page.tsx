@@ -30,7 +30,7 @@ const scenes = [
           width={250}
           height={250}
         />
-        <h2 className="text-6xl">No se trata de productos.</h2>
+        <h2 className="text-6xl">It’s not about products.</h2>
       </div>
     ),
   },
@@ -46,7 +46,7 @@ const scenes = [
           height={250}
         />
         <h2 className="text-6xl">
-          Creamos ecosistemas de confianza financiera.
+          We create ecosystems of <br /> financial trust.
         </h2>
       </div>
     ),
@@ -63,7 +63,8 @@ const scenes = [
           height={200}
         />
         <h2 className="text-6xl">
-          Donde cada transacción es una promesa cumplida
+          Where every transaction is a <br /> promise{" "}
+          <span className="animated-gradient-text text-6xl!">fulfilled.</span>
         </h2>
       </div>
     ),
@@ -142,21 +143,25 @@ const App = () => {
             height={200}
           />
           <h2 className="text-6xl">
-            Donde cada transacción es una promesa cumplida
+            Where every transaction is a <br /> promise{" "}
+            <span className="animated-gradient-text text-6xl!">fulfilled.</span>
           </h2>
-          <h2 className="text-6xl">Donde cada transacción protege</h2>
+          <h2 className="text-6xl">
+            Where every <br /> transaction{" "}
+            <span className="animated-gradient-text text-6xl!">protects.</span>
+          </h2>
           <ButtonBackground
             className="rounded-full px-9 py-0 h-[55px] border-2 border-[hsla(var(--green))] font-normal text-lg"
             onClick={() => setIsOpen(true)}
           >
-            ¿Estás listo para proteger el futuro de tus clientes con nosotros?
+            Are you ready to protect your customers’ future with us?
           </ButtonBackground>
         </motion.div>
       ) : null}
       {isOpen ? (
         <div className="p-0.5 absolute z-10  bg-gradient-to-l from-[#60AB76CC] to-[#003A5FCC] size-1/2 rounded-4xl">
           <div className="bg-[#0C0C0C] text-white size-full flex justify-center items-center rounded-4xl">
-            <h2 className="text-4xl">Nos vemos pronto...</h2>
+            <h2 className="text-4xl">See you soon...</h2>
           </div>
         </div>
       ) : null}

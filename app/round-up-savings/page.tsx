@@ -58,21 +58,21 @@ const App = () => {
           <GlowingBackground>
             <div className="h-screen flex flex-col justify-center items-center p-8 bg-transparent text-center relative w-full" />
           </GlowingBackground>
-          <div className="bg-[#ab23]">
+          <GlowingBackground>
             <div className="h-screen flex flex-col justify-center items-center p-8 bg-transparent relative text-center w-full" />
-          </div>
-          <div className="bg-[#ff2ab3]">
+          </GlowingBackground>
+          <GlowingBackground>
             <div className="h-screen flex flex-col justify-center items-center p-8 bg-transparent relative text-center w-full" />
-          </div>
-          <div className="bg-[#ffb423]">
+          </GlowingBackground>
+          <GlowingBackground>
             <div className="h-screen flex flex-col justify-center items-center p-8 bg-transparent relative text-center w-full" />
-          </div>
-          <div className="bg-[#ab23c1]">
+          </GlowingBackground>
+          <GlowingBackground>
             <div className="h-screen flex flex-col justify-center items-center p-8 bg-transparent relative text-center w-full" />
-          </div>
-          <div className="bg-[#ab23]">
+          </GlowingBackground>
+          <GlowingBackground>
             <div className="h-screen flex flex-col justify-center items-center p-8 bg-transparent relative text-center w-full" />
-          </div>
+          </GlowingBackground>
         </motion.div>
 
         {/* Contenedor del teléfono */}

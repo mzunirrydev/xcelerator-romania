@@ -93,7 +93,7 @@ export const GlowingBackground = ({ children }: PropsWithChildren) => {
       {/* Contenedor del brillo de fondo */}
       <div
         ref={glowingBackgroundRef}
-        className="fixed inset-0 z-[-2] pointer-events-none"
+        className="absolute inset-0 z-[-2] pointer-events-none"
       ></div>
 
       {/* Contenido principal de la página */}
