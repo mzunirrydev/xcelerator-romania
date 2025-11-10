@@ -1,0 +1,677 @@
+@import "tailwindcss";
+
+:root {
+  --background: 0%, 0%, 100%, 0.75;
+  --green: 138, 100%, 63%;
+  --foreground: 0, 0%, 0%, 0.75;
+  --glitch-ring-color: 140, 90%, 77%;
+  --inner-ring-blue: hsla(203, 100%, 50%);
+  --inner-ring-green: hsla(138, 100%, 63%);
+  --hover-ring-color: hsl(138, 100%, 63%);
+  --spin-duration: 12s;
+  --flicker-duration: 4s;
+  --pulse-duration: 10s;
+  --primary: 203, 92%, 47%; /* Blue /*/
+  --softBlue: 221, 100%, 96%; /* white blue*/
+
+  --secondary: 234, 90%, 8%; /* Black blue */
+
+  --tertiary: 0, 0%, 91%; /* Gray */
+
+  --muted: 223, 100%, 98%; /* white blue */
+
+  --accent: 218 84% 54%; /* accent blue */
+
+  --border: 264, 8%, 12%; /* Black */
+
+  --input: 264, 8%, 12%; /* Black */
+
+  --success: 140, 84%, 44%; /* Green */
+  --danger: 0, 80%, 63%; /* Red */
+  --warning: 44, 96%, 69%; /* Yellow */
+
+  --ring-color: #34b38a; /* Color principal de los anillos */
+  --glitch-fragment-color: #a8d5e2; /* Color azul tenue para los glitches */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --- Keyframes para las animaciones --- */
+@keyframes inner-ring-pulse-green {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.05;
+  }
+  40% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0;
+  }
+}
+@keyframes inner-ring-pulse-blue {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.1;
+  }
+  40% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes flicker {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes grow-to-hover {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.2);
+  }
+}
+@keyframes hover-pulse {
+  0% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1.2);
+  }
+}
+
+.glitch-button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60vh;
+  height: 60vh;
+  padding: 30px;
+  box-sizing: border-box;
+  background: rgba(20, 25, 35, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 1.5rem;
+  font-family: "Inter", sans-serif;
+  font-weight: 300;
+  letter-spacing: 1px;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+.glitch-button .text {
+  z-index: 4;
+}
+
+/* --- Capas de Animación --- */
+.inner-rings::before,
+.inner-rings::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  z-index: 1;
+}
+.inner-rings::before {
+  /* Anillo azul */
+  width: 80%;
+  height: 80%;
+  box-shadow: 0 0 0 1px var(--inner-ring-blue),
+    0 0 8px 1px var(--inner-ring-blue);
+  animation: inner-ring-pulse-blue var(--pulse-duration) infinite ease-out;
+}
+.inner-rings::after {
+  /* Anillo verde */
+  width: 55%;
+  height: 55%;
+  box-shadow: 0 0 0 1px var(--inner-ring-green),
+    0 0 8px 1px var(--inner-ring-green);
+  animation: inner-ring-pulse-green var(--pulse-duration) infinite ease-out;
+  animation-delay: calc(var(--pulse-duration) / -2);
+  transition: opacity 0.4s ease;
+}
+
+.glitch-fragments {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  animation: spin var(--spin-duration) infinite linear;
+  z-index: 2;
+  transition: opacity 0.4s ease;
+}
+.fragment {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: flicker var(--flicker-duration) infinite linear;
+}
+.fragment::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 2px var(--glitch-ring-color));
+}
+.fragment:nth-child(1) {
+  transform: rotate(30deg);
+  animation-delay: -0.2s;
+}
+.fragment:nth-child(1)::before {
+  border-left-color: var(--glitch-ring-color);
+}
+.fragment:nth-child(2) {
+  transform: rotate(150deg);
+  animation-delay: -1.1s;
+}
+.fragment:nth-child(2)::before {
+  border-top-color: var(--glitch-ring-color);
+  transform: rotate(-10deg);
+}
+.fragment:nth-child(3) {
+  transform: rotate(270deg);
+  animation-delay: -2.5s;
+}
+.fragment:nth-child(3)::before {
+  border-right-color: var(--glitch-ring-color);
+  transform: rotate(5deg);
+}
+.fragment:nth-child(4) {
+  transform: rotate(200deg);
+  animation-delay: -3.1s;
+}
+.fragment:nth-child(4)::before {
+  border: none;
+  background: conic-gradient(
+    transparent 0deg,
+    var(--glitch-ring-color) 5deg,
+    var(--glitch-ring-color) 50deg,
+    transparent 50deg
+  );
+  mask: radial-gradient(
+    transparent 96%,
+    black 97%,
+    black 99%,
+    transparent 100%
+  );
+  -webkit-mask: radial-gradient(
+    transparent 96%,
+    black 97%,
+    black 99%,
+    transparent 100%
+  );
+}
+
+/* --- ESTADO HOVER --- */
+.hover-ring {
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--hover-ring-color),
+    0 0 40px 10px var(--hover-ring-color);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 3;
+}
+
+.glitch-button:hover {
+  animation: grow-to-hover 0.6s ease forwards,
+    hover-pulse 2.5s infinite ease-in-out 0.6s;
+  background: rgba(40, 45, 55, 0.8);
+}
+
+.glitch-button:hover .glitch-fragments,
+.glitch-button:hover .inner-rings::after {
+  /* Ocultar glitch y anillo verde */
+  opacity: 0;
+}
+
+.glitch-button:hover .hover-ring {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+@media screen and (max-width: 1400px) {
+  .glitch-button {
+    width: 50vh;
+    height: 50vh;
+  }
+}
+@media screen and (max-width: 1250px) {
+  .glitch-button {
+    width: 40vh;
+    height: 40vh;
+  }
+}
+@media screen and (max-width: 1000px) {
+  .glitch-button {
+    width: 30vh;
+    height: 30vh;
+  }
+}
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap; /* Para que se ajusten en pantallas pequeñas */
+  justify-content: center;
+  align-items: center; /* Centra los botones verticalmente si están en una sola línea */
+  gap: 50px; /* Espacio entre botones */
+  padding: 20px;
+  width: 100%; /* Asegura que el contenedor ocupe el espacio disponible */
+}
+
+.button-border {
+  position: relative;
+  display: inline-block;
+  padding: 2px;
+  border-radius: 42px;
+
+  transition: background 0.8s ease;
+}
+
+.button-border::after {
+  content: "";
+  position: absolute;
+  top: 1;
+  left: 1;
+  border-radius: 40px;
+  width: 345px;
+  height: 160px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0.1) 60%,
+    rgba(255, 255, 255, 0.5)
+  );
+  transition: background 2s ease;
+}
+
+/* --- Estilos Principales del Botón --- */
+.glass-button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 345px;
+  height: 160px;
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.85);
+  border: none;
+  border-radius: 40px;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.05),
+    0 15px 25px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 1.2rem;
+  font-family: "Inter", sans-serif;
+  font-weight: 300;
+  letter-spacing: 1px;
+  overflow: hidden;
+  transition: background 0.8s ease;
+  z-index: 1;
+}
+
+@keyframes global-collapse-pulse {
+  0% {
+    transform: scale(1);
+  } /* Tamaño original al inicio del ciclo */
+  30% {
+    transform: scale(1);
+  } /* Permanece en tamaño original hasta el 30% del ciclo */
+  45% {
+    transform: scale(0.05);
+  } /* Colapsa suavemente del 30% al 45% */
+  65% {
+    transform: scale(1);
+  } /* Se expande de nuevo suavemente del 45% al 65% */
+  100% {
+    transform: scale(1);
+  } /* Permanece en tamaño original el resto del ciclo */
+}
+
+@keyframes individual-glitch-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -50%) scale(1.3);
+    opacity: 0.8;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.5;
+  }
+  90% {
+    transform: translate(-50%, -50%) scale(1.3);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  10% {
+    transform: translate(-50.2%, -49.8%);
+  }
+  20% {
+    transform: translate(-49.9%, -50.1%);
+  }
+  30% {
+    transform: translate(-50.1%, -50.2%);
+  }
+  40% {
+    transform: translate(-49.8%, -49.9%);
+  }
+  50% {
+    transform: translate(-50%, -50%);
+  }
+  60% {
+    transform: translate(-50.2%, -50.1%);
+  }
+  70% {
+    transform: translate(-49.9%, -49.8%);
+  }
+  80% {
+    transform: translate(-50.1%, -50%);
+  }
+  90% {
+    transform: translate(-49.8%, -50.2%);
+  }
+}
+.rings-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 90vmin;
+  height: 90vmin;
+  max-width: 800px;
+  max-height: 800px;
+  z-index: 10;
+  animation: global-collapse-pulse 5s infinite;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.05) 100%,
+    rgba(66, 255, 123, 0.05) 0%
+  );
+  border-radius: 50%;
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  animation-name: individual-glitch-pulse, shake;
+  animation-iteration-count: infinite, infinite;
+  animation-timing-function: ease-in-out, linear;
+  box-shadow: none;
+}
+
+.ring-body {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--ring-color);
+  border-radius: 50%;
+  box-shadow: 0 0 15px 5px var(--ring-color),
+    inset 0 0 15px 5px var(--ring-color);
+}
+
+.glitch-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 15s infinite linear;
+}
+.fragment {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: flicker 2s infinite linear;
+}
+
+.fragment::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  border-top-color: var(--glitch-fragment-color);
+  filter: drop-shadow(0 0 5px var(--glitch-fragment-color));
+}
+
+.ring:nth-child(1) {
+  width: 100%;
+  height: 100%;
+  animation-duration: 12s, 0.5s;
+  animation-delay: -3s, 0s;
+}
+
+.ring:nth-child(2) {
+  width: 80%;
+  height: 80%;
+  animation-duration: 9s, 0.4s;
+  animation-delay: -0.4s, -0.2s;
+}
+
+.ring:nth-child(3) {
+  width: 60%;
+  height: 60%;
+  animation-duration: 10s, 0.6s;
+  animation-delay: -5.6s, -0.1s;
+}
+
+.ring:nth-child(4) {
+  width: 40%;
+  height: 40%;
+  animation-duration: 7s, 0.3s;
+  animation-delay: -7s, -0.3s;
+}
+
+.ring:nth-child(5) {
+  width: 20%;
+  height: 20%;
+  animation-duration: 6s, 0.5s;
+  animation-delay: -2.2s, -0.2s;
+}
+
+.ring:nth-child(2) .glitch-wrapper {
+  animation-direction: reverse;
+}
+.ring:nth-child(4) .glitch-wrapper {
+  animation-duration: 20s;
+}
+
+.fragment:nth-child(2) {
+  transform: rotate(180deg);
+  animation-delay: -1s;
+}
+
+/*
+TEXT ANIMATE BACKGROUND
+*/
+.animated-gradient-text {
+  font-weight: 700;
+  font-size: 3rem;
+  background: linear-gradient(
+    90deg,
+    #003a5f,
+    #6caf8c,
+    #0092e0,
+    #6caf8c,
+    #003a5f
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: animate-gradient 5s ease-in-out infinite;
+  color: transparent;
+  animation-name: animate-gradient;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes animate-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/*
+GRADIENT BACKGROUND TEXT
+*/
+.gradient-text {
+  /* Tamaño de fuente y estilo general para que se parezca a la imagen */
+  font-size: 30px; /* Ajusta este valor según sea necesario */
+  font-weight: bold;
+  line-height: 1.4;
+  text-align: center;
+
+  /* 1. Definir el degradado lineal (de arriba a abajo) */
+  background-image: linear-gradient(
+    to bottom,
+    #ffffff,
+    /* Blanco (arriba) */ #63ac79,
+    /* Verde (medio) */ #70b193 /* Grisáceo (abajo) */
+  );
+
+  /* 2. Recortar el fondo para que solo cubra el área del texto */
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  /* 3. Hacer que el color de relleno del texto sea transparente para que se vea el fondo */
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* Fallback para otros navegadores */
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "section": {
+      "id": 0,
+      "title": "",
+      "description": "",
+      "componentName": ""
+    }
+  },
+  {
+    "section": {
+      "id": 1,
+      "title": "",
+      "description": "",
+      "componentName": ""
+    }
+  },
+  {
+    "section": {
+      "id": 2,
+      "title": "Dijieron que tomaría años",
+      "description": "Integrar seguros al corazón de la banca.",
+      "componentName": "Parallax-Static"
+    }
+  },
+
+  {
+    "section": {
+      "id": 3,
+      "title": "Tenían razón...",
+      "componentName": "Paragraph",
+      "variant": "normal",
+      "font-size": "md"
+    }
+  },
+  {
+    "section": {
+      "id": 4,
+      "title": "Hasta que lo hicimos posible",
+      "componentName": "Paragraph",
+      "variant": "normal",
+      "font-size": "md"
+    }
+  },
+  {
+    "section": {
+      "id": 5,
+      "title": "Que una aseguradora tradicional pudiera integrar seguros en semanas, no meses.",
+      "title2": "...combinar 150 años de experiencia con la agilidad para integrarse donde el consumidor",
+      "componentName": "Paragraph",
+      "variant": "normal",
+      "font-size": "md"
+    }
+  },
+  {
+    "section": {
+      "id": 6,
+      "title": "Pero aquí estamos.",
+      "componentName": "Paragraph",
+      "variant": "normal",
+      "font-size": "md"
+    }
+  },
+  {
+    "section": {
+      "id": 7,
+      "title": "Descubre Metlife Xcelerator",
+      "componentName": "primary-button",
+      "href": "/hub",
+      "cta": {
+        "url": "/hub"
+      }
+    }
+  }
+]
