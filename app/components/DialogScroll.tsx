@@ -1,9 +1,7 @@
 import React, { PropsWithChildren } from "react";
 import { twMerge } from "tailwind-merge";
-import { GlassButton } from "./ui/GlassButton";
 import Image from "next/image";
 import { GlowingBackground } from "./GlowingBackground";
-import Link from "next/link";
 
 interface DialogScrollProps extends PropsWithChildren {
   onClick: () => void;

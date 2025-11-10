@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 
@@ -9,7 +10,7 @@ export const Switch = ({ onClick }: { onClick: () => void }) => {
     onClick();
   };
 
-  const spring = {
+  const spring: any = {
     type: "spring",
     stiffness: 700,
     damping: 30,

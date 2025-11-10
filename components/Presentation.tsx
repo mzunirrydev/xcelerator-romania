@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import React, { useEffect } from "react";
 import { motion, useAnimation, Variants, AnimatePresence } from "framer-motion";
@@ -13,7 +14,7 @@ const Section = ({
   id,
 }: {
   title: string;
-  description: string;
+  description: any;
   animationVariants: Variants;
   id: string | number;
 }) => {
@@ -130,7 +131,7 @@ export const Presentation = () => {
       <BackgroundVideo />
       <AnimatePresence>
         {HomeData.map(({ section }, index) => {
-          let variants = animationVariants.default;
+          let variants: any = animationVariants.default;
           if (index === 1) {
             variants = animationVariants.fromBottom;
           } else if (index === 2) {

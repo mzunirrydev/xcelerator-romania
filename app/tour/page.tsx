@@ -25,7 +25,7 @@ const App = () => {
                 </div>
               </GlassButton>
             </Link>
-            <Link href={"/hub"}>
+            <Link href={"/investment-returns-flow"}>
               <GlassButton
                 width="w-[200px]"
                 height="h-[340px]"

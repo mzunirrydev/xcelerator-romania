@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React, { useState, useEffect, useRef, PropsWithChildren } from "react";
@@ -11,14 +12,14 @@ const colors = [
 
 export const GlowingBackground = ({ children }: PropsWithChildren) => {
   // Referencia al elemento DOM del fondo para aplicar los estilos
-  const glowingBackgroundRef = useRef(null);
+  const glowingBackgroundRef = useRef<HTMLDivElement>(null);
 
   // Estado para el tiempo de la animación
   const [time, setTime] = useState(0);
 
   // useEffect para manejar el bucle de la animación
   useEffect(() => {
-    let animationFrameId;
+    let animationFrameId: any;
 
     const updateAnimation = () => {
       setTime((prevTime) => prevTime + 0.005);

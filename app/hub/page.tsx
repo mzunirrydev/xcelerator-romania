@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { GlassButton } from "../components/ui/GlassButton";
 import { GlowingBackground } from "../components/GlowingBackground";
@@ -122,7 +123,7 @@ const Hub = () => {
               {showButtons && (
                 <div ref={ref} className="grid grid-cols-2 gap-5">
                   {buttons.map((button, index) => {
-                    let variants = animationVariants.fromBottom;
+                    let variants: any = animationVariants.fromBottom;
                     if (index === 1) variants = animationVariants.fromRight;
                     if (index === 2) variants = animationVariants.fromLeft;
                     if (index === 4)

@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import React, { useEffect, useRef } from "react";
 
 const ParticleCanvas = () => {
-  const canvasRef = useRef(null);
+  const canvasRef = useRef<any>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -10,8 +11,8 @@ const ParticleCanvas = () => {
 
     const ctx = canvas.getContext("2d");
 
-    let particles = [];
-    let edgeParticles = [];
+    let particles: any[] = [];
+    let edgeParticles: any[] = [];
 
     const particleCount = 600;
     const particleColorBlue = "rgba(0, 191, 255, 0.7)";
@@ -118,7 +119,7 @@ const ParticleCanvas = () => {
       initEdgeParticles();
     }
 
-    function drawParticle(particle) {
+    function drawParticle(particle: any) {
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
       ctx.fillStyle = particle.color;
@@ -220,7 +221,7 @@ const ParticleCanvas = () => {
       ctx.restore();
     }
 
-    let animationFrameId;
+    let animationFrameId: any;
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       updateParticles();
